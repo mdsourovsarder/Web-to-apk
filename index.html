@@ -1,1 +1,511 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>SOUROV TV</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ background:#080808;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+
+/* Header */
+header{
+ height:70px;
+ background:#101010;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 5%;
+ position:sticky;
+ top:0;
+ z-index:100;
+ border-bottom:1px solid #252525;
+}
+
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:#ff3030;
+}
+
+.menu{
+ font-size:28px;
+ cursor:pointer;
+}
+
+/* Banner */
+.banner{
+ padding:45px 15px;
+ text-align:center;
+ background:linear-gradient(135deg,#430000,#151515,#390000);
+}
+
+.banner h1{
+ font-size:35px;
+ color:#ff3333;
+ margin-bottom:12px;
+}
+
+.banner p{
+ color:#ccc;
+ font-size:15px;
+}
+
+/* Stats */
+.stats{
+ max-width:850px;
+ margin:25px auto;
+ padding:30px 10px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ text-align:center;
+ background:#1a1a1a;
+ border:1px solid #333;
+ border-radius:18px;
+}
+
+.stats h2{
+ font-size:30px;
+}
+
+.stats p{
+ color:#888;
+ margin-top:8px;
+ font-size:13px;
+}
+
+/* Search */
+.search{
+ max-width:850px;
+ margin:20px auto;
+ padding:0 15px;
+}
+
+.search input{
+ width:100%;
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #333;
+ background:#1b1b1b;
+ color:white;
+ outline:none;
+ font-size:16px;
+}
+
+/* Channels */
+.section-title{
+ max-width:1100px;
+ margin:30px auto 15px;
+ padding:0 15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.section-title h2{
+ font-size:23px;
+}
+
+.grid{
+ max-width:1100px;
+ margin:auto;
+ padding:15px;
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:15px;
+}
+
+.card{
+ background:#1a1a1a;
+ border:1px solid #303030;
+ border-radius:16px;
+ padding:25px 10px;
+ text-align:center;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#ff3030;
+ background:#222;
+}
+
+.circle{
+ width:105px;
+ height:105px;
+ border:7px solid #333;
+ background:white;
+ border-radius:50%;
+ overflow:hidden;
+ margin:0 auto 15px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#e00020;
+ font-weight:bold;
+}
+
+.circle img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.card h3{
+ font-size:18px;
+ margin-bottom:12px;
+}
+
+.live{
+ color:#19c76b;
+ font-size:13px;
+}
+
+/* Player */
+#playerPage{
+ display:none;
+ max-width:1000px;
+ margin:auto;
+ padding:15px;
+}
+
+.back{
+ background:#252525;
+ color:white;
+ border:0;
+ padding:12px 20px;
+ border-radius:8px;
+ margin-bottom:15px;
+ cursor:pointer;
+}
+
+.player-box{
+ background:#171717;
+ border-radius:15px;
+ overflow:hidden;
+}
+
+video{
+ width:100%;
+ max-height:550px;
+ background:black;
+ display:block;
+}
+
+.player-info{
+ padding:20px;
+}
+
+.player-info h2{
+ margin-bottom:10px;
+}
+
+.badge{
+ color:#20d477;
+}
+
+/* Footer */
+footer{
+ margin-top:40px;
+ padding:25px;
+ text-align:center;
+ background:#111;
+ color:#777;
+}
+
+/* Tablet */
+@media(max-width:900px){
+ .grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+}
+
+/* Mobile */
+@media(max-width:600px){
+ header{
+  height:65px;
+  padding:0 18px;
+ }
+
+ .logo{font-size:22px}
+
+ .banner{
+  padding:35px 10px;
+ }
+
+ .banner h1{font-size:28px}
+
+ .stats{
+  margin:18px 12px;
+  padding:23px 5px;
+ }
+
+ .stats h2{font-size:25px}
+
+ .stats p{font-size:11px}
+
+ .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  padding:12px;
+ }
+
+ .card{
+  padding:22px 5px;
+ }
+
+ .circle{
+  width:95px;
+  height:95px;
+ }
+
+ .card h3{font-size:16px}
+
+ .section-title h2{font-size:19px}
+}
+
+/* Small mobile */
+@media(max-width:350px){
+ .circle{
+  width:75px;
+  height:75px;
+ }
+ .card h3{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">▶ SOUROV TV</div>
+ <div class="menu" onclick="window.scrollTo({top:0,behavior:'smooth'})">☰</div>
+</header>
+
+<main id="home">
+
+ <div class="banner">
+  <h1>▶ SOUROV TV</h1>
+  <p>YOUR ENTERTAINMENT, YOUR WORLD</p>
+  <p style="margin-top:10px;color:#ff5555">● LIVE TV STREAMING</p>
+ </div>
+
+ <div class="stats">
+  <div>
+   <h2 id="total">0</h2>
+   <p>CHANNELS</p>
+  </div>
+  <div>
+   <h2>LIVE</h2>
+   <p>STREAMING</p>
+  </div>
+  <div>
+   <h2>HD</h2>
+   <p>QUALITY</p>
+  </div>
+ </div>
+
+ <div class="search">
+  <input type="search" id="search"
+   placeholder="🔍 Search your channel..."
+   oninput="renderChannels()">
+ </div>
+
+ <div class="section-title">
+  <h2>📡 Live TV Channels</h2>
+  <span style="color:#ff3030">All Channels ❯</span>
+ </div>
+
+ <div class="grid" id="channelList"></div>
+
+</main>
+
+<section id="playerPage">
+ <button class="back" onclick="goBack()">← Back</button>
+
+ <div class="player-box">
+  <video id="video" controls playsinline></video>
+  <div class="player-info">
+   <h2 id="channelName">Channel</h2>
+   <p class="badge">● LIVE NOW</p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <h3 style="color:#ff3030">SOUROV TV</h3>
+ <p style="margin-top:10px">© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+
+// ==================================
+// SOUROV TV SETTINGS
+// ==================================
+
+// পরে তোমার API URL এখানে বসাবে।
+const API_URL = "";
+
+// Demo channel data
+let channels = [
+ {name:"TSports",logo:"",url:""},
+ {name:"SOMOY",logo:"",url:""},
+ {name:"BTV",logo:"",url:""},
+ {name:"DBC News",logo:"",url:""},
+ {name:"StarPlus",logo:"",url:""},
+ {name:"StarJalsha",logo:"",url:""},
+ {name:"ColorsBangla",logo:"",url:""},
+ {name:"ZeeBangla",logo:"",url:""},
+ {name:"SonyMax",logo:"",url:""},
+ {name:"StarMovies",logo:"",url:""},
+ {name:"News 24",logo:"",url:""},
+ {name:"Channel i",logo:"",url:""}
+];
+
+function renderChannels(){
+
+ const list=document.getElementById("channelList");
+ const search=document.getElementById("search").value.toLowerCase();
+
+ list.innerHTML="";
+
+ channels
+ .filter(c=>c.name.toLowerCase().includes(search))
+ .forEach(c=>{
+
+  const card=document.createElement("div");
+  card.className="card";
+
+  const circle=document.createElement("div");
+  circle.className="circle";
+
+  if(c.logo){
+   const img=document.createElement("img");
+   img.src=c.logo;
+   img.alt=c.name;
+   circle.appendChild(img);
+  }else{
+   circle.textContent=c.name;
+  }
+
+  const title=document.createElement("h3");
+  title.textContent=c.name;
+
+  const live=document.createElement("p");
+  live.className="live";
+  live.textContent="● LIVE";
+
+  card.append(circle,title,live);
+
+  card.onclick=()=>playChannel(c);
+
+  list.appendChild(card);
+ });
+
+ document.getElementById("total").textContent=channels.length;
+}
+
+// API JSON format:
+// [
+//  {"name":"Channel Name","logo":"logo-url","url":"stream-url"}
+// ]
+
+async function loadAPI(){
+
+ if(!API_URL) return;
+
+ try{
+  const response=await fetch(API_URL);
+
+  if(!response.ok) throw new Error("API Error");
+
+  const data=await response.json();
+
+  if(Array.isArray(data)){
+   channels=data;
+   renderChannels();
+  }
+
+ }catch(error){
+  console.error("API Error:",error);
+ }
+}
+
+let hls=null;
+
+function playChannel(channel){
+
+ if(!channel.url){
+  alert("এই চ্যানেলের Stream URL এখনো যোগ করা হয়নি!");
+  return;
+ }
+
+ document.getElementById("home").style.display="none";
+ document.getElementById("playerPage").style.display="block";
+
+ document.getElementById("channelName").textContent=channel.name;
+
+ const video=document.getElementById("video");
+
+ if(hls){
+  hls.destroy();
+  hls=null;
+ }
+
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+
+ if(channel.url.includes(".m3u8") && Hls.isSupported()){
+
+  hls=new Hls();
+  hls.loadSource(channel.url);
+  hls.attachMedia(video);
+
+  hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+   video.play().catch(()=>{});
+  });
+
+ }else{
+  video.src=channel.url;
+  video.play().catch(()=>{});
+ }
+}
+
+function goBack(){
+
+ const video=document.getElementById("video");
+
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+
+ if(hls){
+  hls.destroy();
+  hls=null;
+ }
+
+ document.getElementById("playerPage").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+
+renderChannels();
+loadAPI();
+
+</script>
+
+</body>
+</html>
